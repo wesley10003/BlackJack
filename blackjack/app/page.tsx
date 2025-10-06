@@ -9,6 +9,7 @@ import ActionBar from "@/components/ActionBar";
 import BuyChipsWindow from "@/components/BuyChipsWindow";
 import ChipTab from "@/components/ChipTab";
 import AISuggestion from "@/components/AISuggestion";
+import Header from "@/components/Header"
 import { makeDeck, shuffle, total, isBlackjack, decide, type Card as BJCard, type Outcome } from "@/lib/blackjack";
 
 
@@ -215,11 +216,12 @@ export default function Home() {
           <Link href="/" className="text-2xl font-extrabold whitespace-nowrap">Blackjack</Link>
           <ChipTab amount={chips} onPlus={() => setShowBuy(true)} className="flex-shrink min-w-0" />
         </div>
-        <nav className="flex items-center gap-3 min-w-0 whitespace-nowrap text-sm">
+        {/* <nav className="flex items-center gap-3 min-w-0 whitespace-nowrap text-sm">
           <Link href="/">Home</Link>
           <Link href="/history">History</Link>
           <button onClick={async () => { await supabase.auth.signOut(); window.location.href="/login"; }}>Logout</button>
-        </nav>
+        </nav> */}
+        <Header></Header>
       </header>
       <BuyChipsWindow
         open={showBuy}

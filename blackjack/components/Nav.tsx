@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { supabase } from "@/lib/supabaseClient";
-import { Button } from "@/components/ui/button";
+import Header from "@/components/Header"
 import ChipTab from "./ChipTab";
 import BuyChipsWindow from "./BuyChipsWindow";
 import { useEffect, useState } from "react";
@@ -60,11 +60,7 @@ export default function Nav() {
             <Link href="/" className="text-2xl font-bold">Blackjack</Link>
             <ChipTab amount={chips} onPlus={() => setShowBuy(true)} className="select-none" />
           </nav>
-          <nav className="flex items-center gap-4">
-            <Link href="/">Home</Link>
-            <Link href="/history">History</Link>
-            <Button onClick={async () => { await supabase.auth.signOut(); window.location.href="/login"; }}>Logout</Button>
-          </nav>
+          <Header></Header>
         </header>
         <BuyChipsWindow
           open={showBuy}
